@@ -1,0 +1,300 @@
+/* Container */
+.summaryTable__container {
+    display: grid;
+    gap: 16px;
+}
+
+/* Cards */
+.portfolioSummary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.summaryCard {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.cardIcon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f6f7f9;
+}
+
+.cardContent h4 {
+    font-size: 0.85rem;
+    margin: 0 0 2px;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.metric {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.metric.positive {
+    color: #0ea5e9;
+}
+.metric.negative {
+    color: #ef4444;
+}
+.metric.good {
+    color: #10b981;
+}
+.metric.excellent {
+    color: #059669;
+}
+.metric.neutral {
+    color: #6b7280;
+}
+.metric.poor {
+    color: #ef4444;
+}
+
+.subMetric {
+    margin-left: 6px;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Table */
+.tableWrapper {
+    overflow: auto;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.summaryTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.summaryTable thead th {
+    position: sticky;
+    top: 0;
+    background: #fafafa;
+    z-index: 1;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: #374151;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sortHeader {
+    background: transparent;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    padding: 2px 4px;
+    border-radius: 6px;
+}
+.sortHeader:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.summaryTable tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.stockCell .stockInfo {
+    display: flex;
+    flex-direction: column;
+}
+.stockSymbol {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.companyName {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.numCell {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.numCell.positive {
+    color: #10b981;
+}
+.numCell.negative {
+    color: #ef4444;
+}
+.numCell.good {
+    color: #10b981;
+}
+.numCell.excellent {
+    color: #059669;
+}
+.numCell.neutral {
+    color: #6b7280;
+}
+.numCell.poor {
+    color: #ef4444;
+}
+
+.rangeCell .rangeValues {
+    display: inline-flex;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+.rangeCell .separator {
+    color: #6b7280;
+}
+.rangeCell .positive {
+    color: #10b981;
+}
+.rangeCell .negative {
+    color: #ef4444;
+}
+
+.riskBadge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #f3f4f6;
+    color: #374151;
+}
+.low-risk {
+    background: #ecfdf5;
+    color: #065f46;
+}
+.medium-risk {
+    background: #fff7ed;
+    color: #9a3412;
+}
+.high-risk {
+    background: #fef2f2;
+    color: #991b1b;
+}
+.risk-unknown {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.emptyState {
+    padding: 20px;
+    color: #6b7280;
+}
+
+/* Visually-hidden (for caption) */
+.sr-only {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+    margin: -1px;
+}
+
+/* Responsive cards grid */
+@media (max-width: 1024px) {
+    .portfolioSummary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .portfolioSummary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile: convert table into stacked cards while keeping semantics */
+@media (max-width: 640px) {
+    .summaryTable thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(1px, 1px, 1px, 1px);
+    }
+
+    .summaryTable,
+    .summaryTable tbody,
+    .summaryTable tr,
+    .summaryTable th,
+    .summaryTable td {
+        display: block;
+        width: 100%;
+    }
+
+    .summaryTable tbody tr {
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 12px;
+        padding: 12px;
+        margin: 10px 0;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        background: #fff;
+    }
+
+    .summaryTable tbody td,
+    .summaryTable tbody th[scope="row"] {
+        border: 0;
+        padding: 8px 0;
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 8px;
+    }
+
+    .summaryTable tbody td::before,
+    .summaryTable tbody th[scope="row"]::before {
+        content: attr(data-label);
+        font-size: 0.8rem;
+        color: #6b7280;
+        font-weight: 600;
+    }
+
+    .summaryTable tbody th[scope="row"]::before {
+        content: "Stock";
+    }
+
+    .tableWrapper {
+        border: 0;
+        background: transparent;
+    }
+}
+
+/* Dark mode tweaks */
+@media (prefers-color-scheme: dark) {
+    .summaryCard,
+    .tableWrapper {
+        background: #0f172a;
+        border-color: #1f2937;
+        box-shadow: none;
+    }
+    .summaryTable thead th {
+        background: #101827;
+        color: #e5e7eb;
+        border-bottom-color: #1f2937;
+    }
+    .companyName,
+    .rangeCell .separator {
+        color: #94a3b8;
+    }
+}

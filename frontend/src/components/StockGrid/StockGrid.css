@@ -1,0 +1,133 @@
+/* Auto-flowing, width-aware grid for cards */
+.stockGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(10px, 1vw, 16px);
+    align-items: stretch;
+}
+
+/* Empty state */
+.stockGridEmpty {
+    padding: 20px;
+    color: #6b7280;
+}
+
+/* Card */
+.stockCard {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    background: #fff;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+    /* enable container queries so we can size text based on *card* width */
+    container-type: inline-size;
+    container-name: card;
+}
+
+/* Header */
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.cardTitle h3 {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+}
+.companyName {
+    display: block;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+.cardTrend .trendUp {
+    color: #10b981;
+}
+.cardTrend .trendDown {
+    color: #ef4444;
+}
+.cardTrend .trendNeutral {
+    color: #6b7280;
+}
+
+/* Chart grows on wider screens so space isn’t wasted */
+.chartContainer {
+    width: 100%;
+    height: clamp(220px, 22vw, 380px);
+}
+
+/* ---- Stats row: NEVER overflow ---- */
+.cardStats {
+    display: grid;
+    /* minmax(0,1fr) + min-width:0 below allows content to shrink instead of overflowing */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.statItem {
+    display: grid;
+    gap: 2px;
+    min-width: 0; /* critical: lets children shrink within the grid cell */
+}
+
+.statLabel {
+    font-size: 0.75rem;
+    color: #6b7280;
+    line-height: 1.1;
+    min-width: 0;
+}
+
+/* Numbers: clamp size + ellipsis so they never spill */
+.statValue {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    /* base size with graceful shrink on narrower cards */
+    font-size: clamp(0.78rem, 1.2cqi, 0.95rem);
+}
+
+.statValue.positive {
+    color: #10b981;
+}
+.statValue.negative {
+    color: #ef4444;
+}
+
+/* Extra safety: when the card gets quite narrow, nudge sizes down a bit */
+@container card (max-width: 360px) {
+    .statLabel {
+        font-size: 0.72rem;
+    }
+    .statValue {
+        font-size: 0.85rem;
+    }
+}
+@container card (max-width: 320px) {
+    .statLabel {
+        font-size: 0.7rem;
+    }
+    .statValue {
+        font-size: 0.8rem;
+    }
+}
+
+/* Dark mode tweaks */
+@media (prefers-color-scheme: dark) {
+    .stockCard {
+        background: #0f172a;
+        border-color: #1f2937;
+        box-shadow: none;
+    }
+    .companyName,
+    .statLabel {
+        color: #94a3b8;
+    }
+}

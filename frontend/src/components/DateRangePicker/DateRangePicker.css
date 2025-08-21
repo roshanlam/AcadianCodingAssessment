@@ -1,0 +1,124 @@
+.datePicker {
+    display: grid;
+    gap: 10px;
+}
+
+.dateDisplay {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #374151;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #fff;
+    width: fit-content;
+}
+
+.dateText {
+    font-weight: 600;
+}
+
+.presetButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.presetButton {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px; /* bigger tap area */
+}
+.presetButton:hover {
+    background: #f3f4f6;
+}
+.customButton.active {
+    background: #e0f2fe;
+    border-color: #38bdf8;
+}
+
+.customRange {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 12px;
+    background: #fff;
+    display: grid;
+    gap: 10px;
+}
+
+.customInputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 10px;
+}
+@media (max-width: 520px) {
+    .customInputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+.inputGroup {
+    display: grid;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+.inputGroup input[type="date"] {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font: inherit;
+    color: #111827;
+    background: #fff;
+}
+
+.dateError {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.customActions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.applyButton,
+.cancelButton {
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    background: #fff;
+    min-height: 36px; /* bigger tap area */
+}
+.applyButton {
+    background: #0ea5e9;
+    color: #fff;
+    border-color: #0ea5e9;
+}
+.applyButton:hover {
+    filter: brightness(0.95);
+}
+.cancelButton:hover {
+    background: #f3f4f6;
+}
+
+/* Dark mode tweaks */
+@media (prefers-color-scheme: dark) {
+    .dateDisplay,
+    .customRange,
+    .presetButton,
+    .inputGroup input[type="date"] {
+        background: #0f172a;
+        color: #e5e7eb;
+        border-color: #1f2937;
+    }
+}

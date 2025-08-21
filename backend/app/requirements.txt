@@ -1,0 +1,11 @@
+pytest
+pytest-asyncio
+hypothesis
+httpx
+fastapi
+pydantic
+pandas
+numpy
+yfinance
+freezegun
+pytest-cov

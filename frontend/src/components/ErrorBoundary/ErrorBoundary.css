@@ -1,0 +1,108 @@
+.errorBoundary {
+    display: grid;
+    place-items: center;
+    min-height: 50vh;
+    padding: 24px;
+    background: #fff;
+}
+
+.errorContent {
+    max-width: 720px;
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    text-align: center;
+}
+
+.errorIcon {
+    display: inline-grid;
+    place-items: center;
+    background: #fff7ed;
+    color: #9a3412;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    margin: 0 auto 10px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+    margin: 8px 0;
+    font-size: 1.25rem;
+}
+
+.errorMessage {
+    color: #6b7280;
+    margin: 0 0 8px;
+}
+
+.errorDetails {
+    text-align: left;
+    background: #f9fafb;
+    border: 1px dashed #e5e7eb;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    overflow: auto;
+    max-height: 260px;
+    color: #111827;
+}
+
+.errorStack pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.errorActions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.primaryButton,
+.secondaryButton {
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    background: #fff;
+}
+.primaryButton {
+    background: #0ea5e9;
+    color: #fff;
+    border-color: #0ea5e9;
+}
+.primaryButton:hover {
+    filter: brightness(0.95);
+}
+.secondaryButton:hover {
+    background: #f3f4f6;
+}
+
+.errorHint {
+    color: #6b7280;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+/* Dark mode tweaks */
+@media (prefers-color-scheme: dark) {
+    .errorBoundary {
+        background: transparent;
+    }
+    .errorContent {
+        background: #0f172a;
+        color: #e5e7eb;
+        border-color: #1f2937;
+        box-shadow: none;
+    }
+    .errorDetails {
+        background: #0b1220;
+        color: #e5e7eb;
+        border-color: #1f2937;
+    }
+}
